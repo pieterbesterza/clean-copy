@@ -1,0 +1,32 @@
+appId: za.co.techlinx.cleancopy
+productName: Techlinx Clean Copy
+copyright: Copyright © 2026 Techlinx (Pty) Ltd
+directories: { output: release }
+files: [package.json, src/main.cjs, src/preload.cjs, dist-app/**, '!node_modules/**']
+extraFiles:
+  - { from: LICENSE, to: LICENSE.txt }
+  - { from: dist-app/THIRD-PARTY.txt, to: THIRD-PARTY.txt }
+asar: true
+electronLanguages: [en-US]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+win:
+  target: [{ target: nsis, arch: [x64] }, { target: portable, arch: [x64] }]
+nsis:
+  artifactName: Techlinx-Clean-Copy-Setup-${version}.${ext}
+  shortcutName: Techlinx Clean Copy
+portable:
+  artifactName: Techlinx-Clean-Copy-Portable-${version}.${ext}
+linux:
+  target: [{ target: AppImage, arch: [x64] }, { target: deb, arch: [x64] }]
+  category: Office
+  syncDesktopName: true
+  executableName: techlinx-clean-copy
+  synopsis: Remove private information from files before you share them
+  maintainer: Techlinx <235687938+pieterbesterza@users.noreply.github.com>
+  artifactName: Techlinx-Clean-Copy-${version}.${ext}
