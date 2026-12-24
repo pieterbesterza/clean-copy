@@ -31,6 +31,16 @@ jobs:
       - name: Test the finished program (Windows)
         if: runner.os == 'Windows'
         run: node test/packaged.mjs "release/win-unpacked/Techlinx Clean Copy.exe"
+      - name: Test the installer and the portable version (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Process (Get-Item release/*Setup*.exe).FullName -ArgumentList '/S' -Wait
+          $installed = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Techlinx Clean Copy.exe' | Select-Object -First 1
+          node test/packaged.mjs $installed.FullName
+          if ($LASTEXITCODE) { exit 1 }
+          node test/packaged.mjs (Get-Item release/*Portable*.exe).FullName
+          if ($LASTEXITCODE) { exit 1 }
       - name: Test the finished program (Linux)
         if: runner.os == 'Linux'
         run: xvfb-run -a node test/packaged.mjs release/linux-unpacked/techlinx-clean-copy
