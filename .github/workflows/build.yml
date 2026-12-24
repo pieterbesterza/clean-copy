@@ -34,6 +34,7 @@ jobs:
       - name: Test the installer and the portable version (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
+        timeout-minutes: 5
         run: |
           Start-Process (Get-Item release/*Setup*.exe).FullName -ArgumentList '/S' -Wait
           $installed = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Techlinx Clean Copy.exe' | Select-Object -First 1

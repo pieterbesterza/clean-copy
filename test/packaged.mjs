@@ -1,6 +1,6 @@
 // Starts the finished program, cleans one file with it and checks the result.
 // Usage: node test/packaged.mjs <path to the program>
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -28,7 +28,9 @@ try {
   await browser.close();
   console.log('The packaged program works');
 } finally {
-  child.kill();
+  // The portable version is a launcher, so stop what it started as well.
+  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+  else child.kill();
   await new Promise((r) => setTimeout(r, 1500));
   await fs.rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }).catch(() => {});
 }
